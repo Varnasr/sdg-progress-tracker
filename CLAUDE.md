@@ -2,7 +2,7 @@
 
 Shared engineering standard: @.claude/engineering-standards.md. It applies to all work in this repository. This file adds what is specific to the project, and wins where the two disagree.
 
-India's SDG indicator progress, from data held inline in the page. Single page, no build step, deployed on Netlify.
+India's SDG scores, from data held inline in the page. Single page, no build step, deployed on Netlify.
 
 ## Commands
 
@@ -53,12 +53,39 @@ if the two drift apart again.
 
 ## Data
 
-The figures are inline in `index.html`. There is no API call, so nothing rots on its own and nothing refreshes on its own either.
+The figures are inline in `index.html`. There is no API call, so a new edition
+of either source has to be entered by hand.
 
-The page derives its most recent year from the clock rather than pinning one, so
-it advances on its own. A check fails if a literal year is introduced, because
-that is how a live explorer becomes quietly stale a year later without anything
-erroring.
+**The page published wrong figures until 24 December 2026.** It showed seven
+yearly composites (2018 to 2024) when NITI Aayog has published four editions:
+2018 (57), 2019-20 (60), 2020-21 (66) and 2023-24 (71). The values 61.4, 67 and
+68.5 came from no edition. Nine goal scores were wrong, among them scores of 70
+for Goal 14 and 51 for Goal 17, which have no national score. The labels on
+track, stagnating and off track were the page's own and were shown under NITI
+Aayog's name. Nothing failed, because nothing compared the figures with each
+other.
+
+- **Goal 14 is scored for the nine coastal states only and Goal 17 is assessed
+  in words.** Both stay `null`. The composite is the mean of the other fifteen:
+  they add to 1,067 in 2023-24 (71.1) and 991 in 2020-21 (66.1).
+  `scripts/check.py` holds both sums, so a mistyped score fails.
+- **The bands are NITI Aayog's**: aspirant below 50, performer 50 to 64, front
+  runner 65 to 99, achiever 100.
+- **The 2019-20 goal scores are not used.** Two sources disagree on Goal 10 (64
+  and 52), and the report itself was not read.
+- **SDSN ranks must not be compared across reports.** The SDSN says so. India is
+  94th of 169 in the 2026 report. Its ratings and trends for each goal come from
+  the country profile and `database_2026.xlsx`.
+- State scores are not on the page: the table in the NITI report could not be
+  read from the sandbox, and secondary copies were not used.
+
+When NITI Aayog publishes a fifth edition, change the scores, the edition list,
+the sums in `check.py` and the date in the first finding together. `og.png`
+carries the composite and the SDSN rank, so redraw it too.
+
+Chart.js 4.6.3 and chartjs-chart-sankey 0.25.2 are copied into `vendor/`, so the
+charts do not depend on a CDN and jsDelivr is out of both policies. The source
+map comments were removed. Iconify still loads from its own host.
 
 ## Testing
 
