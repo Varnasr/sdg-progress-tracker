@@ -59,7 +59,7 @@ of either source has to be entered by hand.
 **The page published wrong figures until 24 December 2026.** It showed seven
 yearly composites (2018 to 2024) when NITI Aayog has published four editions:
 2018 (57), 2019-20 (60), 2020-21 (66) and 2023-24 (71). The values 61.4, 67 and
-68.5 came from no edition. Nine goal scores were wrong, among them scores of 70
+68.5 came from no edition. Eight goal scores were wrong, among them scores of 70
 for Goal 14 and 51 for Goal 17, which have no national score. The labels on
 track, stagnating and off track were the page's own and were shown under NITI
 Aayog's name. Nothing failed, because nothing compared the figures with each

@@ -179,7 +179,7 @@ EDITION = re.compile(r"\{ edition: '([\d-]+)',\s+x: \d+, score: ([\d.]+) \}")
 
 def _scores_match_the_index():
     """Until 24 December 2026 this page showed seven yearly composites, three of
-    them for editions that do not exist, and nine goal scores that NITI Aayog
+    them for editions that do not exist, and eight goal scores that NITI Aayog
     never published. Nothing failed. The published composite is the mean of the
     fifteen national goal scores, so a wrong goal score moves it."""
     goals = {int(n): (a, b) for n, a, b, _, _ in GOAL.findall(HTML)}
