@@ -173,6 +173,49 @@ def _inline_handlers_are_permitted():
     return f"{len(found)} used, and script-src still allows 'unsafe-inline'"
 check("inline handlers match what the CSP permits", _inline_handlers_are_permitted)
 
+GOAL = re.compile(r"\{ num: (\d+), name: \"[^\"]+\", score: (\w+), prev: (\w+), color: \"#\w+\", un: '(\w+)', trend: ('\w+'|null) \}")
+EDITION = re.compile(r"\{ edition: '([\d-]+)',\s+x: \d+, score: ([\d.]+) \}")
+
+
+def _scores_match_the_index():
+    """Until 24 December 2026 this page showed seven yearly composites, three of
+    them for editions that do not exist, and eight goal scores that NITI Aayog
+    never published. Nothing failed. The published composite is the mean of the
+    fifteen national goal scores, so a wrong goal score moves it."""
+    goals = {int(n): (a, b) for n, a, b, _, _ in GOAL.findall(HTML)}
+    assert sorted(goals) == list(range(1, 18)), f"expected 17 goals, read {sorted(goals)}"
+    editions = EDITION.findall(HTML)
+    assert editions == [("2018", "57"), ("2019-20", "60"), ("2020-21", "66"), ("2023-24", "71")], (
+        f"the index has four published editions (57, 60, 66, 71); the page has {editions}. "
+        f"If NITI Aayog has published a fifth, add it here with its goal scores.")
+    for n in (14, 17):
+        assert goals[n] == ("null", "null"), f"Goal {n} has no national score; the page gives {goals[n]}"
+    # The exact sums, because a rounded mean hides an error of a few points.
+    for i, want, total in ((0, 71, 1067), (1, 66, 991)):
+        vals = [int(v[i]) for n, v in goals.items() if n not in (14, 17)]
+        assert sum(vals) == total and round(sum(vals) / 15) == want, (
+            f"the fifteen goal scores add to {sum(vals)}, and the published ones add to {total}")
+    return "17 goals, four editions"
+check("goal scores agree with the published composites", _scores_match_the_index)
+
+
+def _sdsn_counts():
+    from collections import Counter
+    c = Counter(u for _, _, _, u, _ in GOAL.findall(HTML))
+    assert c == {"achieved": 1, "challenges": 3, "significant": 6, "major": 7}, (
+        f"SDSN 2026 ratings read as {dict(c)}")
+    assert "one goal achieved, three with challenges, six with significant challenges and seven with major" in HTML, (
+        "the diagram's description no longer matches the ratings")
+check("SDSN 2026 ratings match the diagram's description", _sdsn_counts)
+
+
+def _vendored_files_exist():
+    for src in re.findall(r'<script[^>]+src="([^"]+)"', HTML):
+        if not src.startswith("http"):
+            assert (ROOT / src).is_file(), f"{src} is loaded and not in the repository"
+check("every local script exists", _vendored_files_exist)
+
+
 
 print()
 if failures:

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.iconify.design https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://code.iconify.design https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self';">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRCMEB9TBW"></script>
 <script>
@@ -13,11 +13,16 @@
   gtag('config', 'G-JRCMEB9TBW', { anonymize_ip: true });
 </script>
 
-<meta name="description" content="India SDG Progress Tracker, scores, trends, and category breakdowns across all 17 UN Sustainable Development Goals. An ImpactMojo project.">
+<meta name="description" content="India's score on each Sustainable Development Goal in the NITI Aayog SDG India Index 2023-24, the change since 2020-21, and the goal ratings in the UN SDSN's 2026 report.">
 <meta property="og:title" content="SDG Progress Tracker: India | ImpactMojo">
-<meta property="og:description" content="India's progress on the 17 UN Sustainable Development Goals, index scores, year-on-year trend, status by category, and goal-level rankings.">
+<meta property="og:description" content="India's score on each Sustainable Development Goal in the NITI Aayog SDG India Index 2023-24, the change since 2020-21, and the goal ratings in the UN SDSN's 2026 report.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sdgtracker.impactmojo.in/">
+<meta property="og:image" content="https://sdgtracker.impactmojo.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sdgtracker.impactmojo.in/">
 
 <title>SDG Progress Tracker: India | ImpactMojo</title>
 
@@ -28,8 +33,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amaranth:wght@400;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/chartjs-chart-sankey@0.12.1/dist/chartjs-chart-sankey.min.js" defer></script>
+<script src="vendor/chart-4.6.3.umd.min.js" defer></script>
+<script src="vendor/chartjs-chart-sankey-0.25.2.min.js" defer></script>
 <script src="https://code.iconify.design/iconify-icon/2.3.0/iconify-icon.min.js" defer></script>
 
 <style>
@@ -134,7 +139,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
 .kpi-trend { font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-heading); }
 
 /* SDG Goal Grid */
-.sdg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.7rem; }
+.sdg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.7rem; }
 .sdg-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem 0.95rem; display: flex; flex-direction: column; gap: 0.4rem; position: relative; overflow: hidden; transition: transform 0.15s, border-color 0.15s; }
 .sdg-tile:hover { transform: translateY(-2px); border-color: var(--goal-color); }
 .sdg-tile-head { display: flex; align-items: center; gap: 0.5rem; }
@@ -144,10 +149,18 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
 .sdg-fill { height: 100%; background: var(--goal-color); border-radius: 3px; transition: width 0.6s ease; }
 .sdg-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-family: var(--font-heading); }
 .sdg-score { font-family: var(--font-mono); font-weight: 600; color: var(--text); }
-.status-pill { padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-.status-on-track  { background: color-mix(in srgb, var(--accent-green) 18%, transparent); color: var(--accent-green); }
-.status-stagnating { background: color-mix(in srgb, var(--accent-amber) 18%, transparent); color: var(--accent-amber); }
-.status-off-track { background: color-mix(in srgb, var(--accent-red) 18%, transparent); color: var(--accent-red); }
+.sdg-change { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); }
+.sdg-none { font-size: 0.78rem; color: var(--text-dim); line-height: 1.4; }
+.sdg-un { font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-heading); line-height: 1.35; border-top: 1px solid var(--border); padding-top: 0.4rem; margin-top: auto; }
+.status-pill { padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+.band-front { background: color-mix(in srgb, var(--accent-green) 18%, transparent); color: var(--accent-green); }
+.band-performer { background: color-mix(in srgb, var(--accent-amber) 18%, transparent); color: var(--accent-amber); }
+.band-aspirant { background: color-mix(in srgb, var(--accent-red) 18%, transparent); color: var(--accent-red); }
+.section-note { color: var(--text-dim); font-size: 0.9rem; max-width: 62rem; margin: 0 0 1rem; }
+.section-note a, .insight a { text-decoration: underline; text-underline-offset: 2px; }
+.sort-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem; font-family: var(--font-heading); font-size: 0.82rem; color: var(--text-dim); }
+.sort-row select, .sort-row button { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.7rem; cursor: pointer; }
+:where(a, button, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.25rem; }
 .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.25rem 1.35rem; }
@@ -185,7 +198,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.5rem; }
     .hero h1 { font-size: 1.5rem; }
     .charts-grid { grid-template-columns: 1fr; }
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .sdg-grid { grid-template-columns: repeat(2, 1fr); }
+    .sdg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .insights { grid-template-columns: 1fr; }
     /* `display: none` takes the label out of the accessibility tree as well
        as off the screen, so below 600px this link and this button became
@@ -267,48 +280,61 @@ This dashboard renders interactive charts with JavaScript. Please enable JavaScr
 
 <section class="hero">
     <h1>India <span>SDG Progress</span></h1>
-    <p>India's progress on the 17 UN Sustainable Development Goals, index scores, year-on-year trend, and how each category flows into on-track / stagnating / off-track outcomes.</p>
-    <div class="badge"><iconify-icon icon="mdi:target"></iconify-icon> NITI Aayog SDG India Index · 2024</div>
+    <p>How India scored on each Sustainable Development Goal in NITI Aayog's SDG India Index 2023-24, how that has changed since 2020-21, and how the UN Sustainable Development Solutions Network rated the same goals in 2026.</p>
+    <div class="badge"><iconify-icon icon="mdi:target"></iconify-icon> NITI Aayog 2023-24 &middot; UN SDSN 2026</div>
 </section>
 
 <main>
 
-<div class="section-title"><iconify-icon icon="mdi:view-dashboard-outline"></iconify-icon>Headline</div>
+<h2 class="section-title"><iconify-icon icon="mdi:view-dashboard-outline"></iconify-icon>Headline</h2>
 <div class="kpi-grid" id="kpiGrid"></div>
 
-<div class="section-title"><iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon>17 Goals: Score &amp; Status</div>
+<h2 class="section-title"><iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon>The 17 goals</h2>
+<p class="section-note">The large score is NITI Aayog's, out of 100, where 100 means the targets have been achieved. NITI Aayog calls a score of 65 to 99 a front runner, 50 to 64 a performer and below 50 an aspirant. The last line on each card is the UN SDSN's rating of the same goal, which uses different indicators and thresholds.</p>
+<div class="sort-row">
+    <label for="sortGoals">Sort by</label>
+    <select id="sortGoals">
+        <option value="num">Goal number</option>
+        <option value="high">Highest score</option>
+        <option value="low">Lowest score</option>
+        <option value="change">Largest gain since 2020-21</option>
+    </select>
+    <button type="button" id="dlAll">Download the table (CSV)</button>
+</div>
 <div class="sdg-grid" id="sdgGrid"></div>
 
-<div class="section-title"><iconify-icon icon="mdi:source-branch"></iconify-icon>Category &rarr; Status Flow<small>How the 17 goals map across People / Prosperity / Planet / Peace / Partnership and where each lands</small></div>
+<h2 class="section-title"><iconify-icon icon="mdi:chart-line"></iconify-icon>Scores over time and by goal</h2>
+<div class="charts-grid">
+    <div class="chart-card">
+        <div class="chart-card-head">
+            <h3><iconify-icon icon="mdi:trending-up"></iconify-icon> India's composite score, four editions</h3>
+            <div class="chart-actions" data-chart="chartIndex" data-name="sdg-india-index-composite"><button class="dl-csv">CSV</button><button class="dl-png">PNG</button></div>
+        </div>
+        <div class="chart-wrap"><canvas id="chartIndex" role="img" aria-label="Line chart of India's composite score in the four editions of the SDG India Index: 57 in 2018, 60 in 2019-20, 66 in 2020-21 and 71 in 2023-24."></canvas></div>
+        <p class="section-note" style="margin:0.8rem 0 0">The index has been published four times. The indicators were revised between editions, and India's 2025 Voluntary National Review says the results are not strictly comparable over the years.</p>
+    </div>
+    <div class="chart-card">
+        <div class="chart-card-head">
+            <h3><iconify-icon icon="mdi:sort-descending"></iconify-icon> Goals by score, 2023-24 and 2020-21</h3>
+            <div class="chart-actions" data-chart="chartGoalRank" data-name="sdg-india-index-goals"><button class="dl-csv">CSV</button><button class="dl-png">PNG</button></div>
+        </div>
+        <div class="chart-wrap tall"><canvas id="chartGoalRank" role="img" aria-label="Horizontal bar chart of the 15 goals with a national score, from Goal 7, affordable energy, at 96 to Goal 5, gender equality, at 49, each beside its 2020-21 score."></canvas></div>
+    </div>
+</div>
+
+<h2 class="section-title"><iconify-icon icon="mdi:source-branch"></iconify-icon>How the UN SDSN rated India in 2026</h2>
+<p class="section-note">The Sustainable Development Report 2026 ranks India 94th of 169 countries with a score of 68.3. It rates each goal from achieved to major challenges. The diagram groups the goals under the five headings of the 2030 Agenda.</p>
 <div class="charts-grid">
     <div class="chart-card span-2">
         <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:vector-link"></iconify-icon> Sankey: Categories &rarr; Status</h3>
-            <div class="chart-actions" data-chart="chartSankey" data-name="category-status-sankey"><button class="dl-png">PNG</button></div>
+            <h3><iconify-icon icon="mdi:vector-link"></iconify-icon> Goals by theme and SDSN rating</h3>
+            <div class="chart-actions" data-chart="chartSankey" data-name="sdsn-2026-ratings"><button class="dl-csv">CSV</button><button class="dl-png">PNG</button></div>
         </div>
-        <div class="chart-wrap tall"><canvas id="chartSankey" role="img" aria-label="Sankey diagram flowing India's SDG goal categories (People, Prosperity, Planet, Peace, Partnership) into on-track, stagnating and off-track outcomes."></canvas></div>
+        <div class="chart-wrap tall"><canvas id="chartSankey" role="img" aria-label="Flow diagram from the five themes to the UN SDSN's 2026 ratings: one goal achieved, three with challenges, six with significant challenges and seven with major challenges."></canvas></div>
     </div>
 </div>
 
-<div class="section-title"><iconify-icon icon="mdi:chart-line"></iconify-icon>Index Score Trend &amp; Goal Ranking</div>
-<div class="charts-grid">
-    <div class="chart-card">
-        <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:trending-up"></iconify-icon> SDG Index Score (2018–2024)</h3>
-            <div class="chart-actions" data-chart="chartIndex" data-name="index-trend"><button class="dl-csv">CSV</button><button class="dl-png">PNG</button></div>
-        </div>
-        <div class="chart-wrap"><canvas id="chartIndex" role="img" aria-label="Line chart of India's composite SDG India Index score rising from 57 in 2018 to 71 in the 2023-24 edition."></canvas></div>
-    </div>
-    <div class="chart-card">
-        <div class="chart-card-head">
-            <h3><iconify-icon icon="mdi:sort-descending"></iconify-icon> Goals ranked by score</h3>
-            <div class="chart-actions" data-chart="chartGoalRank" data-name="goal-ranking"><button class="dl-csv">CSV</button><button class="dl-png">PNG</button></div>
-        </div>
-        <div class="chart-wrap tall"><canvas id="chartGoalRank" role="img" aria-label="Horizontal bar chart ranking all 17 SDGs by India's score, from Affordable Energy (96) at the top to Gender Equality (49) at the bottom."></canvas></div>
-    </div>
-</div>
-
-<div class="section-title"><iconify-icon icon="mdi:lightbulb-outline"></iconify-icon>Key Insights</div>
+<h2 class="section-title"><iconify-icon icon="mdi:lightbulb-outline"></iconify-icon>What the figures show</h2>
 <div class="insights" id="insightsGrid"></div>
 
 </main>
@@ -319,42 +345,49 @@ This dashboard renders interactive charts with JavaScript. Please enable JavaScr
     <span class="sep">|</span>
     <span>&copy; <span id="copyrightYear"></span> <a href="https://www.impactmojo.in" target="_blank" rel="noopener">ImpactMojo</a></span>
     <span class="sep">|</span>
-    <span>Source: <a href="https://www.niti.gov.in/reports-sdg" target="_blank" rel="noopener">NITI Aayog SDG India Index 2023-24</a> &middot; <a href="https://sdgindex.org" target="_blank" rel="noopener">UN SDR</a></span>
+    <span>Sources: <a href="https://www.niti.gov.in/sites/default/files/2024-07/SDG_India_Index_2023-24.pdf" target="_blank" rel="noopener">NITI Aayog, SDG India Index 2023-24</a> &middot; <a href="https://dashboards.sdgindex.org/profiles/india" target="_blank" rel="noopener">UN SDSN, Sustainable Development Report 2026</a></span>
     <span class="sep">|</span>
     <a href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">More Live Projects</a>
     <p class="im-footer-contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20sdgtracker.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20sdgtracker.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
 </footer>
 
 <script>
+// score and prev: NITI Aayog SDG India Index, India, 2023-24 and 2020-21.
+// Goal 14 is scored for the nine coastal states only and Goal 17 is assessed in
+// words, so neither has a national score; the composite is the mean of the rest.
+// un and trend: UN SDSN Sustainable Development Report 2026, India profile.
+// scripts/check.py holds the goal scores to the published composites.
 const sdgData = [
-  { num: 1,  name: "No Poverty",                 score: 72, status: "on-track",    color: "#E5243B", icon: "mdi:home-outline" },
-  { num: 2,  name: "Zero Hunger",                score: 52, status: "off-track",   color: "#DDA63A", icon: "mdi:silverware-fork-knife" },
-  { num: 3,  name: "Good Health",                score: 78, status: "on-track",    color: "#4C9F38", icon: "mdi:heart-outline" },
-  { num: 4,  name: "Quality Education",          score: 61, status: "stagnating",  color: "#C5192D", icon: "mdi:school-outline" },
-  { num: 5,  name: "Gender Equality",            score: 49, status: "off-track",   color: "#FF3A21", icon: "mdi:human-male-female" },
-  { num: 6,  name: "Clean Water",                score: 89, status: "on-track",    color: "#26BDE2", icon: "mdi:water-outline" },
-  { num: 7,  name: "Affordable Energy",          score: 96, status: "on-track",    color: "#FCC30B", icon: "mdi:lightning-bolt" },
-  { num: 8,  name: "Decent Work",                score: 68, status: "stagnating",  color: "#A21942", icon: "mdi:briefcase-outline" },
-  { num: 9,  name: "Industry &amp; Innovation",      score: 62, status: "stagnating",  color: "#FD6925", icon: "mdi:cog-outline" },
-  { num: 10, name: "Reduced Inequalities",       score: 65, status: "stagnating",  color: "#DD1367", icon: "mdi:scale-balance" },
-  { num: 11, name: "Sustainable Cities",         score: 80, status: "on-track",    color: "#FD9D24", icon: "mdi:office-building-outline" },
-  { num: 12, name: "Responsible Consumption",    score: 75, status: "on-track",    color: "#BF8B2E", icon: "mdi:recycle" },
-  { num: 13, name: "Climate Action",             score: 67, status: "stagnating",  color: "#3F7E44", icon: "mdi:weather-cloudy" },
-  { num: 14, name: "Life Below Water",           score: 70, status: "on-track",    color: "#0A97D9", icon: "mdi:fish" },
-  { num: 15, name: "Life on Land",               score: 72, status: "on-track",    color: "#56C02B", icon: "mdi:tree-outline" },
-  { num: 16, name: "Peace &amp; Justice",            score: 76, status: "on-track",    color: "#00689D", icon: "mdi:shield-outline" },
-  { num: 17, name: "Partnerships",               score: 51, status: "off-track",   color: "#19486A", icon: "mdi:handshake-outline" }
+  { num: 1, name: "No Poverty", score: 72, prev: 60, color: "#E5243B", un: 'challenges', trend: 'up' },
+  { num: 2, name: "Zero Hunger", score: 52, prev: 47, color: "#DDA63A", un: 'major', trend: 'flat' },
+  { num: 3, name: "Good Health", score: 77, prev: 74, color: "#4C9F38", un: 'major', trend: 'moderate' },
+  { num: 4, name: "Quality Education", score: 61, prev: 57, color: "#C5192D", un: 'challenges', trend: 'moderate' },
+  { num: 5, name: "Gender Equality", score: 49, prev: 48, color: "#FF3A21", un: 'major', trend: 'moderate' },
+  { num: 6, name: "Clean Water", score: 89, prev: 83, color: "#26BDE2", un: 'significant', trend: 'moderate' },
+  { num: 7, name: "Affordable Energy", score: 96, prev: 92, color: "#FCC30B", un: 'significant', trend: 'moderate' },
+  { num: 8, name: "Decent Work", score: 68, prev: 61, color: "#A21942", un: 'significant', trend: 'moderate' },
+  { num: 9, name: "Industry &amp; Innovation", score: 61, prev: 55, color: "#FD6925", un: 'significant', trend: 'moderate' },
+  { num: 10, name: "Reduced Inequalities", score: 65, prev: 67, color: "#DD1367", un: 'achieved', trend: null },
+  { num: 11, name: "Sustainable Cities", score: 83, prev: 79, color: "#FD9D24", un: 'major', trend: 'flat' },
+  { num: 12, name: "Responsible Consumption", score: 78, prev: 74, color: "#BF8B2E", un: 'significant', trend: 'down' },
+  { num: 13, name: "Climate Action", score: 67, prev: 54, color: "#3F7E44", un: 'challenges', trend: 'down' },
+  { num: 14, name: "Life Below Water", score: null, prev: null, color: "#0A97D9", un: 'major', trend: 'moderate' },
+  { num: 15, name: "Life on Land", score: 75, prev: 66, color: "#56C02B", un: 'major', trend: 'flat' },
+  { num: 16, name: "Peace &amp; Justice", score: 74, prev: 74, color: "#00689D", un: 'major', trend: 'flat' },
+  { num: 17, name: "Partnerships", score: null, prev: null, color: "#19486A", un: 'significant', trend: 'flat' }
 ];
 
 const yearlyIndex = [
-    { year: 2018, score: 57.0 },
-    { year: 2019, score: 60.0 },
-    { year: 2020, score: 61.4 },
-    { year: 2021, score: 66.0 },
-    { year: 2022, score: 67.0 },
-    { year: 2023, score: 68.5 },
-    { year: 2024, score: 71.0 }
+    { edition: '2018',    x: 2018, score: 57 },
+    { edition: '2019-20', x: 2019, score: 60 },
+    { edition: '2020-21', x: 2020, score: 66 },
+    { edition: '2023-24', x: 2023, score: 71 }
 ];
+
+const NO_SCORE = {
+    14: 'No national score. NITI Aayog scores this goal for the nine coastal states only.',
+    17: 'No score. NITI Aayog assesses this goal in words.'
+};
 
 const categories = [
     { name: 'People',      goals: [1, 2, 3, 4, 5],    color: '#E5243B' },
@@ -364,10 +397,18 @@ const categories = [
     { name: 'Partnership', goals: [17],               color: '#19486A' }
 ];
 
-const STATUS_LABEL = { 'on-track': 'On Track', 'stagnating': 'Stagnating', 'off-track': 'Off Track' };
-const STATUS_COLOR = { 'on-track': '#10B981', 'stagnating': '#F59E0B', 'off-track': '#EF4444' };
+const UN_LABEL = { achieved: 'Goal achieved', challenges: 'Challenges remain', significant: 'Significant challenges', major: 'Major challenges' };
+const UN_COLOR = { achieved: '#10B981', challenges: '#EAB308', significant: '#F97316', major: '#DC2626' };
+const TREND_LABEL = { up: 'on track', moderate: 'moderately improving', flat: 'stagnating', down: 'decreasing' };
+const BAND_LABEL = { front: 'Front runner', performer: 'Performer', aspirant: 'Aspirant' };
+const scored = sdgData.filter(g => g.score !== null);
 
-const state = { theme: null };
+function tickSize() { return window.innerWidth < 600 ? 9 : 12; }
+function band(score) { return score >= 65 ? 'front' : score >= 50 ? 'performer' : 'aspirant'; }
+function plain(name) { return name.replace(/&amp;/g, '&'); }
+function signed(n) { return n > 0 ? '+' + n : n < 0 ? '\u2212' + Math.abs(n) : 'no change'; }
+
+const state = { theme: null, sort: 'num' };
 const chartRegistry = {};
 
 function readVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
@@ -391,34 +432,44 @@ function readVar(n) { return getComputedStyle(document.documentElement).getPrope
         return onWhite >= onBlack ? '#ffffff' : '#111111';
     }
 
-    function renderSDGGrid() {
-    const grid = document.getElementById('sdgGrid');
-    grid.innerHTML = sdgData.map(g => `
+function sortedGoals() {
+    // Goals with no score go last in every order except goal number.
+    const by = {
+        high: (a, b) => b.score - a.score,
+        low: (a, b) => a.score - b.score,
+        change: (a, b) => (b.score - b.prev) - (a.score - a.prev)
+    }[state.sort];
+    return by ? [...scored].sort(by).concat(sdgData.filter(g => g.score === null)) : sdgData;
+}
+
+function renderSDGGrid() {
+    document.getElementById('sdgGrid').innerHTML = sortedGoals().map(g => `
         <div class="sdg-tile" style="--goal-color:${g.color};--goal-ink:${goalInk(g.color)}">
             <div class="sdg-tile-head">
                 <div class="sdg-num">${g.num}</div>
                 <div class="sdg-name">${g.name}</div>
             </div>
+            ${g.score === null ? `<div class="sdg-none">${NO_SCORE[g.num]}</div>` : `
             <div class="sdg-bar"><div class="sdg-fill" style="width:${g.score}%"></div></div>
             <div class="sdg-meta">
                 <span class="sdg-score">${g.score}/100</span>
-                <span class="status-pill status-${g.status}">${STATUS_LABEL[g.status]}</span>
+                <span class="status-pill band-${band(g.score)}">${BAND_LABEL[band(g.score)]}</span>
             </div>
+            <div class="sdg-change">${g.score === g.prev ? 'No change' : signed(g.score - g.prev)} since 2020-21</div>`}
+            <div class="sdg-un">SDSN 2026: ${UN_LABEL[g.un].toLowerCase()}${g.trend ? ', ' + TREND_LABEL[g.trend] : ''}</div>
         </div>
     `).join('');
 }
 
 // ─── KPIs ────────────────────────────────────────────────────
 function renderKPIs() {
-    const total = yearlyIndex[yearlyIndex.length - 1].score;
-    const onTrack = sdgData.filter(g => g.status === 'on-track').length;
-    const stag = sdgData.filter(g => g.status === 'stagnating').length;
-    const off = sdgData.filter(g => g.status === 'off-track').length;
+    const latest = yearlyIndex[yearlyIndex.length - 1];
+    const count = b => scored.filter(g => band(g.score) === b).length;
     const cards = [
-        { icon: 'mdi:gauge', label: 'SDG Index Score',      value: total + '/100',  trend: 'NITI Aayog 2024',    color: 'accent' },
-        { icon: 'mdi:check-circle-outline', label: 'Goals on track',    value: onTrack + '/17', trend: STATUS_LABEL['on-track'], color: 'accent-green' },
-        { icon: 'mdi:dots-horizontal-circle-outline', label: 'Stagnating goals',  value: stag + '/17',    trend: STATUS_LABEL['stagnating'], color: 'accent-amber' },
-        { icon: 'mdi:alert-circle-outline', label: 'Off-track goals',   value: off + '/17',     trend: STATUS_LABEL['off-track'], color: 'accent-red' }
+        { icon: 'mdi:gauge', label: 'SDG India Index', value: latest.score + '/100', trend: 'NITI Aayog, ' + latest.edition, color: 'accent' },
+        { icon: 'mdi:check-circle-outline', label: 'Front runner goals', value: count('front') + ' of ' + scored.length, trend: 'Scores of 65 to 99', color: 'accent-green' },
+        { icon: 'mdi:dots-horizontal-circle-outline', label: 'Goals scoring below 65', value: (count('performer') + count('aspirant')) + ' of ' + scored.length, trend: 'Performer or aspirant', color: 'accent-amber' },
+        { icon: 'mdi:earth', label: 'UN SDSN rank', value: '94 of 169', trend: 'Score 68.3, 2026 report', color: 'accent-purple' }
     ];
     document.getElementById('kpiGrid').innerHTML = cards.map(c => `
         <div class="kpi-card" style="--kpi-color:var(--${c.color});--kpi-bg:color-mix(in srgb, var(--${c.color}) 14%, transparent)">
@@ -439,37 +490,23 @@ function ensureCanvas(id) {
     if (!document.getElementById(id)) wrap.innerHTML = '<canvas id="' + id + '"></canvas>';
     return document.getElementById(id);
 }
-function baseScales(opts) {
-    opts = opts || {};
-    const axis = readVar('--text-dim'), grid = readVar('--grid');
-    return {
-        x: { ticks: { color: axis, callback: opts.xCallback }, grid: { color: grid }, beginAtZero: !!opts.xZero },
-        y: { ticks: { color: axis, callback: opts.yCallback }, grid: { color: grid }, beginAtZero: opts.yZero !== false }
-    };
-}
-
 function makeSankey() {
     const c = ensureCanvas('chartSankey');
     if (!c) return;
     destroyChart('chartSankey');
 
-    // Build flows: each category -> status, value = sum of (100 - score) is too abstract.
-    // Use COUNT of goals per (category, status), concrete and intuitive.
+    // One unit of flow is one goal.
     const flows = [];
     categories.forEach(cat => {
-        const statusCounts = { 'on-track': 0, 'stagnating': 0, 'off-track': 0 };
-        cat.goals.forEach(n => {
-            const g = sdgData[n - 1];
-            statusCounts[g.status]++;
-        });
-        Object.entries(statusCounts).forEach(([status, count]) => {
-            if (count > 0) flows.push({ from: cat.name, to: STATUS_LABEL[status], flow: count });
+        Object.keys(UN_LABEL).forEach(r => {
+            const n = cat.goals.filter(num => sdgData[num - 1].un === r).length;
+            if (n) flows.push({ from: cat.name, to: UN_LABEL[r], flow: n });
         });
     });
 
     const colors = {};
     categories.forEach(c => { colors[c.name] = c.color; });
-    Object.entries(STATUS_LABEL).forEach(([k, v]) => { colors[v] = STATUS_COLOR[k]; });
+    Object.entries(UN_LABEL).forEach(([k, v]) => { colors[v] = UN_COLOR[k]; });
 
     chartRegistry['chartSankey'] = new Chart(c.getContext('2d'), {
         type: 'sankey',
@@ -482,6 +519,7 @@ function makeSankey() {
                 colorMode: 'gradient',
                 size: 'max',
                 borderWidth: 0,
+                color: readVar('--text'),
                 labels: Object.fromEntries(Object.keys(colors).map(k => [k, k]))
             }]
         },
@@ -502,13 +540,15 @@ function makeIndexLine() {
     chartRegistry['chartIndex'] = new Chart(c.getContext('2d'), {
         type: 'line',
         data: {
-            labels: yearlyIndex.map(d => String(d.year)),
-            datasets: [{ label: 'SDG Index', data: yearlyIndex.map(d => d.score), borderColor: readVar('--accent'), backgroundColor: 'rgba(14,165,233,0.18)', fill: true, tension: 0.3, pointRadius: 4, borderWidth: 2 }]
+            datasets: [{ label: 'Composite score', data: yearlyIndex.map(d => ({ x: d.x, y: d.score })), borderColor: readVar('--accent'), backgroundColor: 'rgba(14,165,233,0.18)', fill: true, tension: 0, pointRadius: 5, borderWidth: 2 }]
         },
         options: {
             responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => 'Index ' + c.parsed.y + '/100' } } },
-            scales: baseScales({ yZero: false })
+            plugins: { legend: { display: false }, tooltip: { callbacks: { title: i => yearlyIndex[i[0].dataIndex].edition, label: c => c.parsed.y + ' out of 100' } } },
+            scales: {
+                x: { type: 'linear', min: 2017.7, max: 2023.5, afterBuildTicks: a => { a.ticks = yearlyIndex.map(d => ({ value: d.x })); }, ticks: { color: readVar('--text-dim'), autoSkip: false, maxRotation: 0, font: { size: tickSize() }, callback: v => (yearlyIndex.find(d => d.x === v) || {}).edition }, grid: { display: false } },
+                y: { min: 0, max: 100, ticks: { color: readVar('--text-dim') }, grid: { color: readVar('--grid') } }
+            }
         }
     });
 }
@@ -517,18 +557,24 @@ function makeGoalRank() {
     const c = ensureCanvas('chartGoalRank');
     if (!c) return;
     destroyChart('chartGoalRank');
-    const sorted = [...sdgData].sort((a, b) => b.score - a.score);
+    const sorted = [...scored].sort((a, b) => b.score - a.score);
     chartRegistry['chartGoalRank'] = new Chart(c.getContext('2d'), {
         type: 'bar',
         data: {
-            labels: sorted.map(g => g.num + '. ' + g.name.replace(/&amp;/g, '&')),
-            datasets: [{ data: sorted.map(g => g.score), backgroundColor: sorted.map(g => g.color), borderRadius: 4, maxBarThickness: 18 }]
+            labels: sorted.map(g => g.num + '. ' + plain(g.name)),
+            datasets: [
+                { label: '2023-24', data: sorted.map(g => g.score), backgroundColor: readVar('--accent'), borderRadius: 3, maxBarThickness: 12 },
+                { label: '2020-21', data: sorted.map(g => g.prev), backgroundColor: readVar('--text-muted'), borderRadius: 3, maxBarThickness: 12 }
+            ]
         },
         options: {
             indexAxis: 'y',
             responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => sorted[c.dataIndex].name + ': ' + c.parsed.x + '/100  · ' + STATUS_LABEL[sorted[c.dataIndex].status] } } },
-            scales: baseScales({ xZero: true })
+            plugins: { legend: { labels: { color: readVar('--text-dim') } }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + c.parsed.x + ' out of 100' } } },
+            scales: {
+                x: { min: 0, max: 100, ticks: { color: readVar('--text-dim') }, grid: { color: readVar('--grid') } },
+                y: { ticks: { color: readVar('--text-dim'), autoSkip: false, font: { size: tickSize() } }, grid: { display: false } }
+            }
         }
     });
 }
@@ -536,19 +582,22 @@ function makeGoalRank() {
 // ─── Insights ────────────────────────────────────────────────
 function renderInsights() {
     const out = [];
-    const total = yearlyIndex[yearlyIndex.length - 1].score;
-    const start = yearlyIndex[0];
-    const end = yearlyIndex[yearlyIndex.length - 1];
-    out.push(`<strong>India's SDG Index</strong> rose from ${start.score} (${start.year}) to ${end.score} (${end.year}): an absolute gain of ${(end.score - start.score).toFixed(1)} points across ${yearlyIndex.length} editions of NITI Aayog measurement.`);
+    const start = yearlyIndex[0], end = yearlyIndex[yearlyIndex.length - 1];
+    const label = g => `Goal ${g.num} (${plain(g.name)})`;
+    const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    const change = g => g.score - g.prev;
 
-    const top = [...sdgData].sort((a, b) => b.score - a.score).slice(0, 3);
-    out.push(`<strong>Strongest goals:</strong> ${top.map(g => `Goal ${g.num} (${g.name.replace(/&amp;/g,'&')}, ${g.score})`).join(', ')}. Energy access, sanitation and climate-action investments anchor the top of the table.`);
+    out.push(`India's composite score rose from ${start.score} in the ${start.edition} index to ${end.score} in ${end.edition}. The ${end.edition} edition came out in July 2024 and was still the most recent on 24 December 2026.`);
 
-    const bottom = [...sdgData].sort((a, b) => a.score - b.score).slice(0, 3);
-    out.push(`<strong>Weakest goals:</strong> ${bottom.map(g => `Goal ${g.num} (${g.name.replace(/&amp;/g,'&')}, ${g.score})`).join(', ')}. Gender, hunger and partnerships remain India's most stubborn under-performers.`);
+    const gains = [...scored].sort((a, b) => change(b) - change(a)).slice(0, 3);
+    const falls = scored.filter(g => change(g) < 0);
+    out.push(`The largest gains between 2020-21 and 2023-24 were on ${list(gains.map(g => `${label(g)}, up ${change(g)} points`))}. ${falls.length === 1 ? `${label(falls[0])} is the only goal whose score fell, by ${-change(falls[0])} points.` : `${falls.length} goals fell.`}`);
 
-    const peopleOff = categories.find(c => c.name === 'People').goals.filter(n => sdgData[n - 1].status === 'off-track').length;
-    if (peopleOff >= 2) out.push(`<strong>People-cluster lag:</strong> ${peopleOff} of 5 goals in the People cluster (hunger, gender) are off-track, the social-sector gap remains a persistent drag on India's SDG performance.`);
+    const low = scored.filter(g => g.score < 65).sort((a, b) => a.score - b.score);
+    out.push(`${low.length} of the ${scored.length} scored goals are below 65: ${list(low.map(g => `${label(g)} at ${g.score}`))}.`);
+
+    const apart = scored.filter(g => g.score >= 65 && g.un === 'major');
+    out.push(`The two sources disagree on ${apart.length} goals. NITI Aayog scores ${list(apart.map(label))} at 65 or more, while the SDSN says each still faces major challenges. NITI Aayog measures India against targets chosen for India with national indicators. The SDSN applies a global set of indicators and thresholds.`);
 
     document.getElementById('insightsGrid').innerHTML = out.map(t => `<div class="insight">${t}</div>`).join('');
 }
@@ -563,10 +612,10 @@ function renderAll() {
     renderInsights();
 }
 
-function applyTheme(t) {
+function applyTheme(t, remember = true) {
     state.theme = t;
     document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem('sdg.theme', t); } catch (_) {}
+    if (remember) { try { localStorage.setItem('sdg.theme', t); } catch (_) {} }
     renderAll();
 }
 
@@ -587,18 +636,23 @@ function toggleDropdown(btn) {
 document.addEventListener('click', e => { if (!e.target.closest('.im-header')) document.querySelectorAll('.has-dropdown.open').forEach(li => li.classList.remove('open')); });
 
 // ─── Export ──────────────────────────────────────────────────
+function tableCSV(rows) {
+    const v = x => x === null ? '' : x;
+    return 'goal,name,niti_score_2023_24,niti_score_2020_21,change,niti_band,sdsn_rating_2026,sdsn_trend_2026\n' + rows.map(g => [
+        g.num, '"' + plain(g.name) + '"', v(g.score), v(g.prev), g.score === null ? '' : g.score - g.prev,
+        g.score === null ? '' : BAND_LABEL[band(g.score)], UN_LABEL[g.un], g.trend ? TREND_LABEL[g.trend] : ''
+    ].join(',')).join('\n');
+}
 function chartCSV(id) {
     const ch = chartRegistry[id]; if (!ch) return null;
-    if (id === 'chartIndex') return 'year,score\n' + yearlyIndex.map(d => d.year + ',' + d.score).join('\n');
-    if (id === 'chartGoalRank') {
-        const sorted = [...sdgData].sort((a, b) => b.score - a.score);
-        return 'goal,name,score,status\n' + sorted.map(g => `${g.num},"${g.name.replace(/&amp;/g,'&')}",${g.score},${g.status}`).join('\n');
-    }
+    if (id === 'chartIndex') return 'edition,score\n' + yearlyIndex.map(d => d.edition + ',' + d.score).join('\n');
+    if (id === 'chartGoalRank') return tableCSV([...scored].sort((a, b) => b.score - a.score));
+    if (id === 'chartSankey') return tableCSV(sdgData);
     return null;
 }
 function downloadCSV(id, name) {
     const csv = chartCSV(id); if (!csv) return;
-    triggerDownload(URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })), name + '.csv');
+    saveCSV(csv, name);
 }
 function downloadPNG(id, name) {
     const ch = chartRegistry[id]; if (!ch) return;
@@ -610,6 +664,7 @@ function downloadPNG(id, name) {
     ctx.drawImage(ch.canvas, 0, 0);
     triggerDownload(off.toDataURL('image/png'), name + '.png');
 }
+function saveCSV(csv, name) { triggerDownload(URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })), name + '.csv'); }
 function triggerDownload(href, filename) {
     const a = document.createElement('a');
     a.href = href; a.download = filename;
@@ -626,6 +681,9 @@ function init() {
     document.getElementById('themeToggle').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
     document.getElementById('mobileMenuToggle').addEventListener('click', e => { const nav = document.getElementById('navLinks'); const open = nav.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false'); });
 
+    document.getElementById('sortGoals').addEventListener('change', e => { state.sort = e.target.value; renderSDGGrid(); });
+    document.getElementById('dlAll').addEventListener('click', () => saveCSV(tableCSV(sdgData), 'india-sdg-goals'));
+
     document.querySelectorAll('.chart-actions').forEach(grp => {
         const id = grp.dataset.chart, name = grp.dataset.name;
         const csv = grp.querySelector('.dl-csv'), png = grp.querySelector('.dl-png');
@@ -635,13 +693,13 @@ function init() {
 
     if (window.matchMedia) {
         window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
-            try { if (!localStorage.getItem('sdg.theme')) applyTheme(e.matches ? 'light' : 'dark'); } catch (_) {}
+            try { if (!localStorage.getItem('sdg.theme')) applyTheme(e.matches ? 'light' : 'dark', false); } catch (_) {}
         });
     }
 
     renderAll();
 }
-// The CDN scripts above are deferred so they do not block first paint; deferred
+// The scripts above are deferred so they do not block first paint; deferred
 // scripts run before DOMContentLoaded, so Chart is defined by the time init runs.
 document.addEventListener('DOMContentLoaded', init);
 </script>
