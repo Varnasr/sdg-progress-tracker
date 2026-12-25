@@ -122,19 +122,21 @@ def _covers_usage():
 check("the CSP allows everything the page actually loads", _covers_usage)
 
 
-def _fetch_targets_allowed():
-    """Iconify fetches its icon data at runtime, which connect-src governs."""
-    conn = meta.get("connect-src", set()) | meta.get("default-src", set())
-    if "<iconify-icon" in HTML or "iconify-icon.min.js" in HTML:
-        for needed in ("https://api.iconify.design", "https://api.simplesvg.com",
-                       "https://api.unisvg.com"):
-            assert needed in conn, (
-                f"the page uses iconify-icon, which fetches icon data at runtime, "
-                f"but connect-src does not allow {needed}. Icons render as empty "
-                f"boxes with only a console message."
-            )
-    return "iconify icon-data origins allowed" if "<iconify-icon" in HTML else None
-check("runtime fetch targets are allowed", _fetch_targets_allowed)
+def _shared_bar():
+    """The ImpactMojo bar is a copy, and the page depends on five things about it."""
+    for ref in re.findall(r'(?:src|href)="(site-chrome/[^"]+)"', HTML):
+        assert (ROOT / ref).is_file(), f"{ref} is linked and not in the repository"
+    for ref in ("site-chrome/site-chrome.js", "site-chrome/site-chrome.css", "site-chrome/data-site.css"):
+        assert f'"{ref}"' in HTML, f"the page does not load {ref}"
+    slot = re.search(r'<div class="im-bar-slot" data-im-bar data-theme-key="([^"]+)"><a href="https://www\.impactmojo\.in/">', HTML)
+    assert slot, "the slot for the bar, with its plain link home, is missing"
+    assert f"localStorage.getItem('{slot.group(1)}')" in HTML.split("</head>")[0], (
+        "the head script and the bar read different theme keys, so a chosen theme is lost on reload")
+    assert "addEventListener('im:theme'" in HTML, "nothing redraws the charts when the bar changes the theme"
+    assert "iconify" not in HTML.lower() and "fonts.googleapis.com" not in HTML, (
+        "fonts and icons are served from this site; the policy no longer allows their old hosts")
+    return "copied files present, one theme key"
+check("the shared bar is wired", _shared_bar)
 
 
 def _no_hardcoded_latest_year():

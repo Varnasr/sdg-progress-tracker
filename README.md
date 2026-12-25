@@ -8,7 +8,8 @@ goals in the UN SDSN's Sustainable Development Report 2026. The table can be
 sorted and downloaded as CSV.
 
 The page is one static file, `index.html`, with Chart.js and its Sankey plugin
-in `vendor/`. Netlify publishes it.
+in `vendor/` and the ImpactMojo top bar, design and fonts in `site-chrome/`,
+copied from the ImpactMojo repository. Netlify publishes it.
 
 ```bash
 python3 scripts/check.py        # static checks, run by CI
