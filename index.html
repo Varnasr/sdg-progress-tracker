@@ -76,6 +76,17 @@
 <a class="skip-link" href="#main">Skip to the content</a>
 
 <div class="im-bar-slot" data-im-bar data-theme-key="sdg.theme"><a href="https://www.impactmojo.in/">ImpactMojo</a></div>
+<div class="sr-row"><div class="sr-in">
+  <a class="sr-brand" href="index.html"><span class="sr-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></svg></span><span><span class="sr-name">SDG Progress</span><span class="sr-sub">An ImpactMojo tracker</span></span></a>
+  <nav class="sr-nav" aria-label="SDG Progress">
+    <a href="index.html" aria-current="page">Overview</a>
+    <a href="#headline">Headline</a>
+    <a href="#goals">The 17 goals</a>
+    <a href="#scores">Scores</a>
+    <a href="#sdsn">UN rating</a>
+    <a href="#findings">Findings</a>
+  </nav>
+</div></div>
 
 <noscript>
 <p class="no-script">The charts on this page need JavaScript. You can turn it on, or read the figures at <a href="https://dashboards.sdgindex.org/profiles/india">dashboards.sdgindex.org</a>.</p>
@@ -89,10 +100,10 @@
 
 <main id="main" tabindex="-1">
 
-<h2 class="section-title">Headline</h2>
+<h2 class="section-title" id="headline">Headline</h2>
 <div class="kpi-grid" id="kpiGrid"></div>
 
-<h2 class="section-title">The 17 goals</h2>
+<h2 class="section-title" id="goals">The 17 goals</h2>
 <p class="section-note">The large score is NITI Aayog's, out of 100, where 100 means the targets have been achieved. NITI Aayog calls a score of 65 to 99 a front runner, 50 to 64 a performer and below 50 an aspirant. The last line on each card is the UN SDSN's rating of the same goal, which uses different indicators and thresholds.</p>
 <div class="sort-row">
     <label for="sortGoals">Sort by</label>
@@ -106,7 +117,7 @@
 </div>
 <div class="sdg-grid" id="sdgGrid"></div>
 
-<h2 class="section-title">Scores over time and by goal</h2>
+<h2 class="section-title" id="scores">Scores over time and by goal</h2>
 <div class="charts-grid">
     <div class="chart-card">
         <div class="chart-card-head">
@@ -126,7 +137,7 @@
     </div>
 </div>
 
-<h2 class="section-title">How the UN SDSN rated India in 2026</h2>
+<h2 class="section-title" id="sdsn">How the UN SDSN rated India in 2026</h2>
 <p class="section-note">The Sustainable Development Report 2026 ranks India 94th of 169 countries with a score of 68.3. It rates each goal from achieved to major challenges. The diagram groups the goals under the five headings of the 2030 Agenda.</p>
 <div class="charts-grid">
     <div class="chart-card span-2">
@@ -138,18 +149,35 @@
     </div>
 </div>
 
-<h2 class="section-title">What the figures show</h2>
+<h2 class="section-title" id="findings">What the figures show</h2>
 <div class="insights" id="insightsGrid"></div>
 
 </main>
 
-<footer class="im-footer">
-    
-    <span>An ImpactMojo Project</span>
-    <span>&copy; <span id="copyrightYear"></span> <a href="https://www.impactmojo.in" target="_blank" rel="noopener">ImpactMojo</a></span>
+<footer class="sr-foot">
+  <div class="sr-cols">
+    <div><span class="sr-name">SDG Progress</span><p>India's scores on the Sustainable Development Goals, from NITI Aayog and the UN Sustainable Development Solutions Network.</p></div>
+    <nav aria-label="This site"><h2>This site</h2><div class="sr-links">
+      <a href="#headline">Headline</a>
+      <a href="#goals">The 17 goals</a>
+      <a href="#scores">Scores</a>
+      <a href="#sdsn">UN rating</a>
+      <a href="#findings">Findings</a>
+    </div></nav>
+    <nav aria-label="Other ImpactMojo sites"><h2>Other ImpactMojo sites</h2><div class="sr-links is-wide" data-im-family><a href="https://www.impactmojo.in/live-projects.html">All sites</a></div></nav>
+    <nav aria-label="ImpactMojo"><h2>ImpactMojo</h2><div class="sr-links">
+      <a href="https://www.impactmojo.in/">Home</a>
+      <a href="https://www.impactmojo.in/dataverse.html">Dataverse</a>
+      <a href="https://www.impactmojo.in/live-projects.html">All sites</a>
+      <a href="https://www.impactmojo.in/privacy-policy.html">Privacy policy</a>
+      <a href="https://www.impactmojo.in/terms-of-service.html">Terms of service</a>
+    </div></nav>
+  </div>
+  <p class="sr-note">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20sdgtracker.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20sdgtracker.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
+  <div class="sr-base">
+    <span>&copy; <span id="copyrightYear"></span> <a href="https://www.impactmojo.in">ImpactMojo</a></span>
     <span>Sources: <a href="https://www.niti.gov.in/sites/default/files/2024-07/SDG_India_Index_2023-24.pdf" target="_blank" rel="noopener">NITI Aayog, SDG India Index 2023-24</a> &middot; <a href="https://dashboards.sdgindex.org/profiles/india" target="_blank" rel="noopener">UN SDSN, Sustainable Development Report 2026</a></span>
-    <a href="https://www.impactmojo.in/live-projects.html" target="_blank" rel="noopener">More Live Projects</a>
-    <p class="im-footer-contact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20sdgtracker.impactmojo.in">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20sdgtracker.impactmojo.in.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </div>
 </footer>
 
 <script src="site-chrome/data-forms.js"></script>
