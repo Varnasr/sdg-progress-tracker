@@ -139,6 +139,42 @@ def _shared_bar():
 check("the shared bar is wired", _shared_bar)
 
 
+def _site_icon():
+    """Every subdomain site shows the ImpactMojo mark, served from this site."""
+    for page in sorted(ROOT.glob("*.html")):
+        icons = re.findall(r'<link rel="(icon|apple-touch-icon)"[^>]*href="([^"]+)"', page.read_text(encoding="utf-8"))
+        assert icons == [("icon", "site-chrome/favicon.png"), ("apple-touch-icon", "site-chrome/logo.png")], (
+            f"{page.name}: icons are {icons}")
+    for ref in ("favicon.png", "logo.png"):
+        assert (ROOT / "site-chrome" / ref).is_file(), f"site-chrome/{ref} is not here"
+    return "the ImpactMojo mark"
+check("the site icon is the shared one", _site_icon)
+
+
+def _analytics_consent():
+    """Google Analytics loads only after the reader accepts. A tag put back in a
+    page would load it for everybody, and nothing on the page would show it."""
+    asked = 0
+    for page in sorted(ROOT.glob("*.html")):
+        text = page.read_text(encoding="utf-8")
+        name = page.relative_to(ROOT)
+        assert not re.search(r'<script[^>]+src="https://www\.googletagmanager\.com', text), (
+            f"{name}: loads Google Analytics before the reader is asked")
+        if "gtag('config'" not in text:
+            continue
+        asked += 1
+        assert re.search(r'<script src="[^"]*site-chrome/ga-load\.js" defer>', text), f"{name}: does not load ga-load.js"
+        head = text.split("gtag('config'")[0]
+        assert "gtag('consent','default'" in head, f"{name}: no consent default before gtag('config')"
+    loader = (ROOT / "site-chrome/ga-load.js").read_text(encoding="utf-8")
+    assert "if (granted()) window.imLoadGA();" in loader, "ga-load.js no longer waits for the reader"
+    bar = (ROOT / "site-chrome/site-chrome.js").read_text(encoding="utf-8")
+    assert "if (GUEST) { if (HAS_GA) injectConsent(); return; }" in bar, "the bar no longer asks the reader"
+    assert asked, "no page has analytics, so this check looks at nothing"
+    return f"{asked} page(s) ask first"
+check("analytics waits for consent", _analytics_consent)
+
+
 def _no_hardcoded_latest_year():
     """A pinned year makes the page quietly stale a year after it is written."""
     if "new Date().getFullYear()" in HTML:
